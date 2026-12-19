@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE 4 PILLARS | Pure South Indian Foods</title>
+  <meta name="description" content="THE 4 PILLARS — Pure South Indian Foods. Interactive 3D digital menu, quick POS billing counter, menu manager, and sales dashboard." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/png" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/favicon.png" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Background Orbs -->
+  <div class="bg-orb orb-1" aria-hidden="true"></div>
+  <div class="bg-orb orb-2" aria-hidden="true"></div>
+
+  <!-- Full-Website Restaurant Logo Background Watermark -->
+  <div class="bg-logo-stage" aria-hidden="true">
+    <img class="bg-logo-main" src="images/logo.png" alt="" />
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="nav-inner">
+      <button class="brand" id="brandHomeBtn" type="button" aria-label="Go to Menu Showcase">
+        <img class="brand-logo" src="images/logo.png" alt="THE 4 PILLARS Restaurant Logo" />
+        <span class="brand-divider" aria-hidden="true"></span>
+        <small class="brand-tagline">Pure South Indian Foods</small>
+      </button>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Main sections">
+        <button class="nav-tab active" data-tab="menu" role="tab" aria-selected="true">Menu</button>
+        <button class="nav-tab" data-tab="pos" role="tab" aria-selected="false">
+          Quick Bill
+          <span class="cart-badge" id="navCartBadge">0</span>
+        </button>
+        <button class="nav-tab" data-tab="manage" role="tab" aria-selected="false">Manage Menu</button>
+        <button class="nav-tab" data-tab="orders" role="tab" aria-selected="false">Orders &amp; Sales</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- ==================== 1. MENU SHOWCASE ==================== -->
+    <section id="tab-menu" class="tab-panel active" role="tabpanel">
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="eyebrow">100% Vegetarian &bull; Traditional Banana-Leaf Heritage</span>
+          <h1 class="hero-title">THE 4 PILLARS</h1>
+          <p class="hero-caption">Pure South Indian Foods</p>
+          <p class="hero-desc">
+            Explore authentic stone-ground dosas, fluffy idlis, ghee pongal, traditional banana-leaf meals, and brass-filtered kaapi. Customers can browse in interactive 3D while staff generate GST-ready bills in seconds.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-gold" data-jump="pos" type="button">Open Quick Billing</button>
+            <button class="btn btn-glass" id="scrollToMenuBtn" type="button">Explore Dishes ↓</button>
+          </div>
+          <div class="hero-stats">
+            <div><strong id="heroDishCount">14</strong><span>Signature Dishes</span></div>
+            <div><strong>4</strong><span>Authentic Pillars</span></div>
+            <div><strong>5%</strong><span>GST Auto-Bill</span></div>
+          </div>
+        </div>
+
+        <!-- Interactive 3D Restaurant Logo Showcase -->
+        <div class="hero-3d-wrap hero-logo-stage" id="hero3dWrap" title="Move mouse to tilt THE 4 PILLARS emblem">
+          <canvas id="hero3dCanvas" aria-hidden="true"></canvas>
+          <div class="hero-logo-aura" aria-hidden="true"></div>
+          <div class="hero-logo-ring" aria-hidden="true"></div>
+          <div class="hero-logo-frame" aria-hidden="true">
+            <span class="corner tl"></span>
+            <span class="corner tr"></span>
+            <span class="corner bl"></span>
+            <span class="corner br"></span>
+          </div>
+          <div class="hero-logo-glare" aria-hidden="true"></div>
+          <div class="hero-3d-logo-layer" id="hero3dLogoLayer">
+            <img class="hero-showcase-logo" src="images/logo.png" alt="THE 4 PILLARS Restaurant Gold Emblem" />
+          </div>
+          <div class="hero-3d-hint">Interactive 3D &bull; Move cursor</div>
+        </div>
+      </div>
+
+      <!-- Menu Controls -->
+      <div class="section-bar" id="menuSectionAnchor">
+        <div>
+          <h2 class="section-heading">Signature Menu</h2>
+          <p class="section-sub">Hover any dish card for 3D depth, click to inspect details, or add straight to the bill.</p>
+        </div>
+
+        <div class="menu-controls">
+          <div class="search-box">
+            <span aria-hidden="true">&#128269;</span>
+            <input type="search" id="menuSearchInput" placeholder="Search dosa, idli, coffee... (/)" autocomplete="off" />
+          </div>
+        </div>
+      </div>
+
+      <div class="chip-row" id="menuCategoryChips"></div>
+      <div class="dish-grid" id="menuGrid"></div>
+    </section>
+
+    <!-- ==================== 2. QUICK BILLING (POS) ==================== -->
+    <section id="tab-pos" class="tab-panel" role="tabpanel">
+      <div class="section-bar">
+        <div>
+          <h2 class="section-heading">Quick Billing Counter</h2>
+          <p class="section-sub">Tap available dishes on the left to build the order and print a thermal receipt instantly.</p>
+        </div>
+        <div class="search-box">
+          <span aria-hidden="true">&#128269;</span>
+          <input type="search" id="posSearchInput" placeholder="Quick find item..." autocomplete="off" />
+        </div>
+      </div>
+
+      <div class="pos-layout">
+        <!-- Left: Item Picker -->
+        <div class="pos-catalog">
+          <div class="chip-row" id="posCategoryChips"></div>
+          <div class="pos-grid" id="posGrid"></div>
+        </div>
+
+        <!-- Right: Active Bill -->
+        <aside class="bill-panel">
+          <div class="bill-head">
+            <div>
+              <h3>Current Bill</h3>
+              <small id="posInvoicePreview">Next Invoice: T4P-1001</small>
+            </div>
+            <button class="btn-link-danger" id="clearCartBtn" type="button">Clear</button>
+          </div>
+
+          <div class="bill-meta-grid">
+            <label>
+              Customer Name
+              <input type="text" id="billCustomer" placeholder="Walk-in Guest" />
+            </label>
+            <label>
+              Table / Order Type
+              <select id="billTable">
+                <option value="Table 01">Table 01</option>
+                <option value="Table 02">Table 02</option>
+                <option value="Table 03">Table 03</option>
+                <option value="Table 04">Table 04</option>
+                <option value="Table 05">Table 05</option>
+                <option value="Takeaway">Takeaway</option>
+                <option value="Parcel / Delivery">Parcel / Delivery</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="bill-items" id="billItems"></div>
+
+          <div class="bill-adjust">
+            <label class="toggle-line">
+              <input type="checkbox" id="billGstToggle" checked />
+              <span>Apply GST (5%)</span>
+            </label>
+            <label class="discount-line">
+              <span>Discount %</span>
+              <input type="number" id="billDiscount" min="0" max="50" step="1" value="0" />
+            </label>
+          </div>
+
+          <div class="bill-totals">
+            <div><span>Subtotal</span><strong id="sumSubtotal">&#8377;0.00</strong></div>
+            <div><span>Discount</span><strong id="sumDiscount">-&#8377;0.00</strong></div>
+            <div><span>GST (5%)</span><strong id="sumGst">&#8377;0.00</strong></div>
+            <div class="grand-total"><span>Total Payable</span><strong id="sumTotal">&#8377;0.00</strong></div>
+          </div>
+
+          <div class="pay-methods" role="group" aria-label="Payment method">
+            <button class="pay-btn active" data-pay="UPI" type="button">UPI</button>
+            <button class="pay-btn" data-pay="Cash" type="button">Cash</button>
+            <button class="pay-btn" data-pay="Card" type="button">Card</button>
+          </div>
+
+          <button class="btn btn-gold btn-full" id="completeBillBtn" type="button">
+            Complete &amp; Generate Bill
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== 3. MANAGE MENU ==================== -->
+    <section id="tab-manage" class="tab-panel" role="tabpanel">
+      <div class="section-bar">
+        <div>
+          <h2 class="section-heading">Manage Menu Items</h2>
+          <p class="section-sub">Add new Pure South Indian dishes, upload custom photos from your PC, edit prices, or toggle stock status.</p>
+        </div>
+        <button class="btn btn-glass" id="resetMenuBtn" type="button">Reset Default Menu</button>
+      </div>
+
+      <div class="manage-layout">
+        <form class="form-card" id="dishForm">
+          <h3 id="dishFormTitle">Add New Dish</h3>
+          <input type="hidden" id="editDishId" />
+
+          <label>
+            Dish Name *
+            <input type="text" id="dishName" required placeholder="e.g., Ghee Podi Idli" />
+          </label>
+
+          <div class="form-row-2">
+            <label>
+              Category *
+              <select id="dishCategory" required>
+                <option value="Dosa">Dosa</option>
+                <option value="Tiffin">Tiffin</option>
+                <option value="Meals & Rice">Meals &amp; Rice</option>
+                <option value="Sweets & Kaapi">Sweets &amp; Kaapi</option>
+              </select>
+            </label>
+            <label>
+              Price (&#8377;) *
+              <input type="number" id="dishPrice" required min="1" step="1" placeholder="120" />
+            </label>
+          </div>
+
+          <div class="form-row-2">
+            <label>
+              Highlight Badge
+              <input type="text" id="dishBadge" placeholder="Chef Special / Must Try" />
+            </label>
+            <label>
+              Prep Time
+              <input type="text" id="dishTime" placeholder="10 mins" />
+            </label>
+          </div>
+
+          <label>
+            Description *
+            <textarea id="dishDesc" rows="3" required placeholder="Describe ingredients, chutney/sambar pairing, and style..."></textarea>
+          </label>
+
+          <label>
+            Image URL (Web or <code>images/your-dish.jpg</code>)
+            <input type="text" id="dishImage" placeholder="https://... or images/dosa.jpg" />
+          </label>
+
+          <label class="file-upload-label">
+            Or Upload Local Photo (saved in browser)
+            <input type="file" id="dishImageFile" accept="image/*" />
+          </label>
+
+          <div class="upload-preview-wrap" id="uploadPreviewWrap" hidden>
+            <img id="uploadPreviewImg" alt="Dish preview" />
+            <button type="button" class="btn-link-danger" id="removePreviewBtn">Remove photo</button>
+          </div>
+
+          <label class="toggle-line">
+            <input type="checkbox" id="dishAvailable" checked />
+            <span>Available on Menu &amp; POS</span>
+          </label>
+
+          <div class="form-actions">
+            <button class="btn btn-gold" type="submit" id="saveDishBtn">Save Dish</button>
+            <button class="btn btn-glass" type="button" id="cancelEditBtn" hidden>Cancel Edit</button>
+          </div>
+        </form>
+
+        <div class="table-card">
+          <div class="table-card-head">
+            <h3>Current Catalog (<span id="manageCount">0</span>)</h3>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Dish</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="manageTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ORDERS & SALES ==================== -->
+    <section id="tab-orders" class="tab-panel" role="tabpanel">
+      <div class="section-bar">
+        <div>
+          <h2 class="section-heading">Orders &amp; Sales Dashboard</h2>
+          <p class="section-sub">Track completed bills, monitor daily revenue, reprint receipts, and export sales reports.</p>
+        </div>
+        <div class="inline-actions">
+          <button class="btn btn-gold" id="exportCsvBtn" type="button">Export CSV</button>
+          <button class="btn btn-glass" id="clearOrdersBtn" type="button">Clear History</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card"><span>Total Revenue</span><strong id="kpiRevenue">&#8377;0</strong></div>
+        <div class="kpi-card"><span>Bills Completed</span><strong id="kpiBills">0</strong></div>
+        <div class="kpi-card"><span>Average Bill Value</span><strong id="kpiAvg">&#8377;0</strong></div>
+        <div class="kpi-card"><span>Top Selling Dish</span><strong id="kpiTopDish">&mdash;</strong></div>
+      </div>
+
+      <div class="table-card">
+        <div class="table-card-head">
+          <h3>Recent Invoices</h3>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Invoice</th>
+                <th>Date &amp; Time</th>
+                <th>Guest / Table</th>
+                <th>Items</th>
+                <th>Payment</th>
+                <th>Total</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Dish 3D Detail Modal -->
+  <div class="modal-backdrop" id="dishModal" hidden>
+    <div class="modal-card dish-detail-modal" role="dialog" aria-modal="true" aria-labelledby="modalDishName">
+      <button class="modal-close" data-close="dishModal" type="button" aria-label="Close">&times;</button>
+      <div class="modal-dish-grid">
+        <div class="modal-dish-media">
+          <img id="modalDishImg" src="" alt="" />
+        </div>
+        <div class="modal-dish-body">
+          <span class="pill-badge" id="modalDishCategory">Dosa</span>
+          <h3 id="modalDishName">Dish Name</h3>
+          <p class="modal-price" id="modalDishPrice">&#8377;0</p>
+          <p class="modal-desc" id="modalDishDesc"></p>
+          <p class="modal-meta" id="modalDishMeta"></p>
+          <button class="btn btn-gold btn-full" id="modalAddBtn" type="button">+ Add to Bill</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Thermal Receipt Modal -->
+  <div class="modal-backdrop" id="receiptModal" hidden>
+    <div class="modal-card receipt-modal" role="dialog" aria-modal="true" aria-labelledby="receiptHeading">
+      <button class="modal-close no-print" data-close="receiptModal" type="button" aria-label="Close">&times;</button>
+      <div class="receipt-paper" id="receiptPaper">
+        <div class="r-center">
+          <h2 class="sr-only" id="receiptHeading">THE 4 PILLARS</h2>
+          <img class="receipt-logo" src="images/logo-receipt.png" alt="THE 4 PILLARS Restaurant" />
+          <p class="r-sub">Pure South Indian Foods</p>
+          <p class="r-small">100% Vegetarian &bull; Freshly Prepared</p>
+          <div class="r-dash"></div>
+        </div>
+        <div class="r-info" id="receiptMeta"></div>
+        <div class="r-dash"></div>
+        <table class="r-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th class="r-num">Qty</th>
+              <th class="r-num">Amt</th>
+            </tr>
+          </thead>
+          <tbody id="receiptItems"></tbody>
+        </table>
+        <div class="r-dash"></div>
+        <div class="r-totals" id="receiptTotals"></div>
+        <div class="r-dash"></div>
+        <p class="r-center r-small">Thank you for dining with THE 4 PILLARS!<br />Visit again for authentic South Indian flavours.</p>
+      </div>
+      <div class="receipt-actions no-print">
+        <button class="btn btn-gold" id="printReceiptBtn" type="button">Print Thermal Bill</button>
+        <button class="btn btn-glass" data-close="receiptModal" type="button">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <img class="footer-logo" src="images/logo.png" alt="THE 4 PILLARS Restaurant" />
+    <p>Pure South Indian Foods &bull; Authentic South Indian Dining &bull; Interactive Digital Menu &amp; POS</p>
+  </footer>
+
+  <!-- Toast Container -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
